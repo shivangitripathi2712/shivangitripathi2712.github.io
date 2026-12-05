@@ -10,6 +10,7 @@
       </a>
       <button class="copy-btn" type="button" data-copy="{{ ce }}">Copy email</button>
     </div>
+    {% include contact-links.html noemail=true %}
   </div>
   <form class="contact-form" action="https://formsubmit.co/{{ ce }}" method="POST">
     <input type="hidden" name="_subject" value="Message from academic website" />
