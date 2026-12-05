@@ -1,20 +1,21 @@
 # ─────────────────────────────────────────────────────────────
 # RESEARCH INTERESTS  (the numbered list on the home page)
 #   name: what is shown
-#   link: the research project it points to (an "id" from research.yml)
+#   link: (optional) the research project it points to, an "id" from
+#         research.yml. Leave it out to link to the Research page.
 # ─────────────────────────────────────────────────────────────
 
-- name: Hallucination detection
+- name: Trustworthy AI, machine learning, and large language models
   link: revise
 
-- name: Hallucination correction
+- name: Hallucination detection and mitigation in generative AI
   link: revise
 
-- name: Vision-language models
+- name: Multimodal large language models for vision and audio
   link: ms-caps
 
-- name: Audio-language models
-  link: clinical-speech
-
-- name: Adversarial robustness
+- name: Robustness of language models to adversarial attacks
   link: adversarial
+
+- name: Reliable AI for health care and safety-critical applications
+  link: clinical-speech

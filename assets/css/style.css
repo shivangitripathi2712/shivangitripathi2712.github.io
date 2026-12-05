@@ -78,7 +78,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .interests li { border-bottom: 1px solid var(--line); }
 .interests a { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; padding: 14px 4px; text-decoration: none; transition: background .25s, padding .25s; }
 .interests .num { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-.interests .it-name { font-family: var(--serif); font-size: 28px; line-height: 1.2; color: var(--accent); }
+.interests .it-name { font-family: var(--serif); font-size: 23px; line-height: 1.3; color: var(--accent); }
 .interests .arrow { color: var(--muted); font-size: 18px; transition: transform .25s, color .25s; }
 .interests a:hover { background: var(--soft); padding-left: 12px; }
 .interests a:hover .arrow { transform: translateX(4px); color: var(--accent); }
@@ -172,7 +172,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   .hero-side { grid-template-columns: 1fr; }
   .hero-side .photo { max-width: 240px; }
   .display { font-size: 40px; margin-top: 20px; }
-  .interests .it-name { font-size: 23px; }
+  .interests .it-name { font-size: 19px; }
   .interests a { grid-template-columns: 40px 1fr auto; }
   .news li { grid-template-columns: 1fr; gap: 2px; }
   .pub { grid-template-columns: 1fr; gap: 14px; }

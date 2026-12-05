@@ -19,16 +19,16 @@ layout: default
 
     <div class="bio">
       <p>
-        I work in the {{ a.lab }} at {{ a.school }}, advised by
-        <a href="{{ a.advisor_url }}">{{ a.advisor }}</a>.
+        I am a Ph.D. candidate in Computer Science at <a href="{{ a.school_url }}">{{ a.school }}</a>,
+        where I work in the {{ a.lab }} with my advisor <a href="{{ a.advisor_url }}">{{ a.advisor }}</a>.
       </p>
       <p>
-        My research is on hallucinations in generative AI: cases where a model produces output that
-        sounds correct but is false or not supported by its input. I study this problem in language
-        models that generate text, vision-language models that describe images, and audio-language
-        models that process speech. I develop methods to detect and correct these errors, and I test
-        how models fail under adversarial prompts, with applications in transportation safety and
-        health care.
+        My research focuses on making generative AI more trustworthy. Large language models and
+        multimodal models often produce hallucinations: output that sounds correct but is false or not
+        supported by the input. I build methods to detect and mitigate these hallucinations in text,
+        in vision-language models that describe images, and in audio-language models that process
+        speech. I also study how these models fail under adversarial attacks. My work is applied to
+        health care, transportation safety, and disaster response.
       </p>
       <p>
         I will graduate in 2027 and am looking for full-time positions starting after graduation.
@@ -39,7 +39,7 @@ layout: default
     <p class="label">Research interests</p>
     <ol class="interests">
       {%- for it in site.data.interests %}
-      <li><a href="/research/#{{ it.link }}"><span class="num">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span><span class="it-name">{{ it.name }}</span><span class="arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="/research/{% if it.link %}#{{ it.link }}{% endif %}"><span class="num">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span><span class="it-name">{{ it.name }}</span><span class="arrow" aria-hidden="true">→</span></a></li>
       {%- endfor %}
     </ol>
 
