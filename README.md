@@ -8,7 +8,7 @@ Edit one text file on GitHub, click *Commit changes*, and the site updates in ab
 | Updates                            | `_data/news.yml`            |
 | Papers                             | `_data/publications.yml`    |
 | Research projects (full details)   | `_data/research.yml`        |
-| Honors & Awards page               | `_data/awards.yml`          |
+| Awards (shown on the CV page)      | `_data/awards.yml`          |
 | Research interests (home page list)| `_data/interests.yml`       |
 | Guest lectures                     | `_data/teaching.yml`        |
 | TA roles, courses, duties          | `_data/ta.yml`              |
@@ -46,5 +46,5 @@ If the site stops updating, open the repo's **Actions** tab to see the error mes
 
 ## Pages
 - `index.html` — home (bio, research interests, education/experience, news with a "Show all" button, contact box)
-- `research.html` (project details), `publications.html`, `awards.html`, `teaching.html`, `cv.html`, `contact.html`, `news.html`
+- `research.html` (project details), `publications.html`, `teaching.html`, `cv.html`, `contact.html`, `news.html`
 - To change the bio text, edit `index.html` (the paragraphs near the top).
