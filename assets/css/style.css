@@ -80,7 +80,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .interests li { border-bottom: 1px solid var(--line); }
 .interests a { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; padding: 14px 4px; text-decoration: none; transition: background .25s, padding .25s; }
 .interests .num { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-.interests .it-name { font-family: var(--serif); font-size: 23px; line-height: 1.3; color: var(--accent); }
+.interests .it-name { font-family: var(--serif); font-size: 20px; line-height: 1.3; color: var(--accent); }
 .interests .arrow { color: var(--muted); font-size: 18px; transition: transform .25s, color .25s; }
 .interests a:hover { background: var(--soft); padding-left: 12px; }
 .interests a:hover .arrow { transform: translateX(4px); color: var(--accent); }
