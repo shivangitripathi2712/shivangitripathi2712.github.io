@@ -1,0 +1,20 @@
+# ─────────────────────────────────────────────────────────────
+# RESEARCH INTERESTS  (the numbered list on the home page)
+#   name: what is shown
+#   link: the research project it points to (an "id" from research.yml)
+# ─────────────────────────────────────────────────────────────
+
+- name: Hallucination detection
+  link: revise
+
+- name: Hallucination correction
+  link: revise
+
+- name: Vision-language models
+  link: ms-caps
+
+- name: Audio-language models
+  link: clinical-speech
+
+- name: Adversarial robustness
+  link: adversarial

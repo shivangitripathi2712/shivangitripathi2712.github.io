@@ -3,12 +3,17 @@ layout: default
 title: Publications
 permalink: /publications/
 ---
-<h1 class="page-title">Publications</h1>
-<p class="lead">Peer-reviewed conference and workshop papers. See also <a href="{{ site.author.scholar }}">Google Scholar</a>.</p>
+<header class="page-head reveal">
+  <p class="label">Publications</p>
+  <h1 class="page-title">Papers</h1>
+  <p class="lead">Peer-reviewed conference and workshop papers. See also <a href="{{ site.author.scholar }}">Google Scholar</a>.</p>
+</header>
 {%- assign pubs_sorted = site.data.publications | sort: "year" | reverse %}
 {%- assign years = pubs_sorted | map: "year" | uniq %}
 {%- for y in years %}
-<h2 class="year">{{ y }}</h2>
-{%- assign pubs_to_show = pubs_sorted | where: "year", y %}
-{% include pub-list.html %}
+<section class="reveal">
+  <h2 class="label-h">{{ y }}</h2>
+  {%- assign pubs_to_show = pubs_sorted | where: "year", y %}
+  {% include pub-list.html summary=true %}
+</section>
 {%- endfor %}

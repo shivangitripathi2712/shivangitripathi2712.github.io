@@ -3,11 +3,16 @@ layout: default
 title: Teaching
 permalink: /teaching/
 ---
-<h1 class="page-title">Teaching</h1>
-<p class="lead">Doctoral Instructional Assistant, Department of Computer Science, Texas State University (Aug 2023 – present).</p>
-<h2>Guest lectures</h2>
-<table class="news">
-  {%- for t in site.data.teaching %}
-  <tr><th>{{ t.term }}</th><td><b>{{ t.course }}</b>. {{ t.note }}.</td></tr>
-  {%- endfor %}
-</table>
+<header class="page-head reveal">
+  <p class="label">Teaching</p>
+  <h1 class="page-title">Teaching</h1>
+  <p class="lead">Doctoral Instructional Assistant, Department of Computer Science, Texas State University (Aug 2023 – present).</p>
+</header>
+<section class="reveal">
+  <h2 class="label-h">Guest lectures</h2>
+  <ul class="news">
+    {%- for t in site.data.teaching %}
+    <li><time>{{ t.term }}</time><p><b>{{ t.course }}</b>. {{ t.note }}.</p></li>
+    {%- endfor %}
+  </ul>
+</section>

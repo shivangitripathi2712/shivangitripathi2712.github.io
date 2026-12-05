@@ -1,36 +1,84 @@
 {%- assign a = site.author -%}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{% if page.title %}{{ page.title }} | {% endif %}{{ a.name }}</title>
   <meta name="description" content="{{ site.description | strip }}" />
+  <meta name="theme-color" content="#ffffff" />
   <meta property="og:title" content="{{ a.name }}" />
   <meta property="og:description" content="{{ site.description | strip }}" />
+  <meta property="og:image" content="{{ site.url }}{{ a.photo }}" />
+  <script>document.documentElement.className = 'js';</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css?v={{ site.time | date: '%s' }}" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="topbar-in">
       <a class="site-name" href="/">{{ a.name }}</a>
-      <nav>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav aria-label="Main">
         <a href="/" {% if page.url == "/" %}class="current"{% endif %}>About</a>
-        <a href="/publications/" {% if page.url == "/publications/" %}class="current"{% endif %}>Publications</a>
         <a href="/research/" {% if page.url == "/research/" %}class="current"{% endif %}>Research</a>
+        <a href="/publications/" {% if page.url == "/publications/" %}class="current"{% endif %}>Publications</a>
         <a href="/teaching/" {% if page.url == "/teaching/" %}class="current"{% endif %}>Teaching</a>
         <a href="/cv/" {% if page.url == "/cv/" %}class="current"{% endif %}>CV</a>
       </nav>
     </div>
   </header>
 
-  <main class="page">
+  <main id="main" class="page{% if page.url == '/' %} home{% endif %}">
 {{ content }}
   </main>
 
-  <footer class="footer">© {{ site.time | date: "%Y" }} {{ a.name }} · Last updated {{ site.time | date: "%B %Y" }}</footer>
+  <footer class="footer">
+    <div class="footer-in">
+      <div>
+        <a class="footer-name" href="/">{{ a.name }}</a>
+        <p class="mono small muted">{{ a.dept }}, {{ a.school }} · © {{ site.time | date: "%Y" }} · Updated {{ site.time | date: "%b %Y" }}</p>
+      </div>
+      {% include contact-links.html %}
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    // mobile menu
+    var btn = document.querySelector('.menu-btn'), bar = document.querySelector('.topbar');
+    if (btn) btn.addEventListener('click', function () {
+      var open = bar.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    // header shadow after scrolling
+    var onScroll = function () { bar.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    // fade sections in as they scroll into view
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach(function (e) { e.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (e) { io.observe(e); });
+    }
+    // "show all" buttons for long lists
+    document.querySelectorAll('[data-expand]').forEach(function (b) {
+      var list = document.getElementById(b.getAttribute('data-expand')), label = b.textContent;
+      b.addEventListener('click', function () {
+        var open = list.classList.toggle('expanded');
+        b.textContent = open ? 'Show fewer' : label;
+        b.setAttribute('aria-expanded', open);
+      });
+    });
+  })();
+  </script>
 </body>
 </html>

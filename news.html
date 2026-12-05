@@ -1,8 +1,13 @@
 ---
 layout: default
-title: Updates
+title: News
 permalink: /updates/
 ---
-<h1 class="page-title">Updates</h1>
+<header class="page-head reveal">
+  <p class="label">News</p>
+  <h1 class="page-title">All news</h1>
+</header>
+<section class="reveal">
 {%- assign news_to_show = site.data.news | sort: "date" | reverse %}
 {% include news-list.html %}
+</section>

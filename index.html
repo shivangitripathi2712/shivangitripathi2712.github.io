@@ -2,51 +2,105 @@
 layout: default
 ---
 {%- assign a = site.author -%}
-<section class="intro">
-  <div class="intro-text">
-    <h1>{{ a.name }}</h1>
-    <p class="role">{{ a.role }}, {{ a.school }}</p>
-    <p>
-      I work in the <strong>{{ a.lab }}</strong> at {{ a.school }}, advised by {{ a.advisor }}.
+{%- assign name_parts = a.name | split: " " -%}
+<section class="hero">
+  <div class="hero-side reveal">
+    <img class="photo" src="{{ a.photo }}" alt="Portrait of {{ a.name }}" width="800" height="1241" />
+    <h1 class="display">{% for w in name_parts %}<span>{{ w }}</span>{% endfor %}</h1>
+    {% include contact-links.html %}
+  </div>
+
+  <div class="hero-main reveal">
+    <p class="label">{{ a.role }}</p>
+    <p class="affil">
+      <a href="{{ a.dept_url }}">{{ a.dept }}</a><br />
+      <a href="{{ a.school_url }}">{{ a.school }}</a>
     </p>
-    <p>
-      My research is on <strong>hallucinations in generative AI</strong>: cases where a model produces output that
-      sounds correct but is false or not supported by its input. I study this problem in language
-      models that generate text, vision-language models that describe images, and audio-language
-      models that process speech. I develop methods to <strong>detect and correct</strong> these errors, and I test
-      how models fail under <strong>adversarial prompts</strong>, with applications in <strong>transportation safety</strong> and
-      <strong>health care</strong>.
-    </p>
-    <p>
-      I will graduate in <strong>2027</strong> and am <strong>looking for full-time positions</strong> starting after graduation.
-    </p>
-    <p>
-      To know more about me outside of research, see <a href="/about-me/">this page</a>.
-    </p>
-    <p class="links">
-      <a href="mailto:{{ a.email }}">Email</a> /
-      <a href="{{ a.cv_pdf }}">CV</a> /
-      <a href="{{ a.scholar }}">Google Scholar</a> /
-      <a href="{{ a.linkedin }}">LinkedIn</a> /
-      <a href="{{ a.github }}">GitHub</a>
+
+    <div class="bio">
+      <p>
+        I work in the {{ a.lab }} at {{ a.school }}, advised by
+        <a href="{{ a.advisor_url }}">{{ a.advisor }}</a>.
+      </p>
+      <p>
+        My research is on hallucinations in generative AI: cases where a model produces output that
+        sounds correct but is false or not supported by its input. I study this problem in language
+        models that generate text, vision-language models that describe images, and audio-language
+        models that process speech. I develop methods to detect and correct these errors, and I test
+        how models fail under adversarial prompts, with applications in transportation safety and
+        health care.
+      </p>
+      <p>
+        I will graduate in 2027 and am looking for full-time positions starting after graduation.
+        To know more about me outside of research, see <a href="/about-me/">this page</a>.
+      </p>
+    </div>
+
+    <p class="label">Research interests</p>
+    <ol class="interests">
+      {%- for it in site.data.interests %}
+      <li><a href="/research/#{{ it.link }}"><span class="num">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span><span class="it-name">{{ it.name }}</span><span class="arrow" aria-hidden="true">→</span></a></li>
+      {%- endfor %}
+    </ol>
+
+    <p class="cta">
+      <a href="/research/">View research <span aria-hidden="true">→</span></a>
+      <a href="/publications/">All publications <span aria-hidden="true">→</span></a>
     </p>
   </div>
-  <img class="photo" src="{{ a.photo }}" alt="{{ a.name }}" />
 </section>
 
-<section>
-  <h2>Updates</h2>
-  {%- assign all_news = site.data.news | sort: "date" | reverse %}
-  {%- assign news_to_show = all_news | slice: 0, 6 %}
+<section class="split reveal">
+  <div>
+    <h2 class="label-h">Education</h2>
+    <ul class="cards">
+      {%- for e in site.data.education %}
+      <li class="card">
+        <h3>{{ e.school | split: "," | first }}</h3>
+        <p class="mono small muted">{{ e.years }}</p>
+        <p>{{ e.degree }}.{% if e.note %} {{ e.note }}{% endif %}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  <div>
+    <h2 class="label-h">Experience</h2>
+    <ul class="cards">
+      {%- for x in site.data.experience %}
+      <li class="card">
+        <h3>{{ x.place }}</h3>
+        <p class="mono small muted">{{ x.dates }}</p>
+        <p>{{ x.role }}.</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2 class="label-h">News</h2>
+  {%- assign news_to_show = site.data.news | sort: "date" | reverse %}
+  {%- assign news_limit = 6 %}
   {% include news-list.html %}
-  {%- if all_news.size > 6 %}
-  <p class="more"><a href="/updates/">All updates →</a></p>
+  {%- if news_to_show.size > news_limit %}
+  <button class="more-btn" data-expand="news-list" aria-expanded="false">Show all {{ news_to_show.size }} news items</button>
   {%- endif %}
 </section>
 
-<section>
-  <h2>Selected Publications</h2>
-  {%- assign pubs_to_show = site.data.publications | sort: "year" | reverse | slice: 0, 3 %}
+<section class="reveal">
+  <h2 class="label-h">Selected Publications</h2>
+  {%- assign pubs_to_show = site.data.publications | sort: "year" | reverse | slice: 0, 4 %}
   {% include pub-list.html %}
-  <p class="more"><a href="/publications/">All publications →</a></p>
+  <p class="cta"><a href="/publications/">All publications <span aria-hidden="true">→</span></a></p>
 </section>
+
+{%- if site.data.awards.size > 0 %}
+<section class="reveal">
+  <h2 class="label-h">Honors &amp; Awards</h2>
+  <ul class="plain">
+    {%- for w in site.data.awards %}
+    <li><span>{{ w.title }}</span> <span class="mono small muted">{{ w.date }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

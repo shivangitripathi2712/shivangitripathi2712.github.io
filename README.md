@@ -8,10 +8,11 @@ Edit one text file on GitHub, click *Commit changes*, and the site updates in ab
 | Updates                            | `_data/news.yml`            |
 | Papers                             | `_data/publications.yml`    |
 | Research                           | `_data/research.yml`        |
+| Research interests (home page list)| `_data/interests.yml`       |
 | Teaching                           | `_data/teaching.yml`        |
 | Experience                         | `_data/experience.yml`      |
 | Education                          | `_data/education.yml`       |
-| Name, email, links, CV PDF         | `_config.yml`               |
+| Name, email, links, advisor link, CV PDF | `_config.yml`         |
 | Photo                              | replace `assets/img/profile.jpg` |
 
 ## Add an update
@@ -28,11 +29,14 @@ Items are sorted by date automatically. Only the month is shown.
 Copy one block in `_data/publications.yml` and edit it. Add `pdf:` or `code:` links to show those buttons.
 
 
+## Research interests
+Each item in `_data/interests.yml` links to a project on the Research page. Set `link:` to that project's `id:` from `_data/research.yml`.
+
 ## Tip
 YAML is picky about spaces: keep the same indentation as the other items, and do not use tabs.
 If the site stops updating, open the repo's **Actions** tab to see the error message.
 
 ## Pages
-- `index.html` — home (bio, latest 6 news, 3 newest papers)
+- `index.html` — home (bio, research interests, education/experience, news with a "Show all" button, 4 newest papers, awards)
 - `publications.html`, `research.html`, `teaching.html`, `cv.html`, `news.html`
 - To change the bio text, edit `index.html` (the paragraphs near the top).

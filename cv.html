@@ -3,42 +3,52 @@ layout: default
 title: CV
 permalink: /cv/
 ---
-<h1 class="page-title">CV</h1>
-{%- if site.author.cv_pdf and site.author.cv_pdf != "" %}
-<p class="lead"><a href="{{ site.author.cv_pdf }}">Download full CV (PDF)</a></p>
-{%- endif %}
+<header class="page-head reveal">
+  <p class="label">Curriculum vitae</p>
+  <h1 class="page-title">CV</h1>
+  {%- if site.author.cv_pdf and site.author.cv_pdf != "" %}
+  <p class="cta"><a href="{{ site.author.cv_pdf }}">Download full CV (PDF) <span aria-hidden="true">↓</span></a></p>
+  {%- endif %}
+</header>
 
-<h2>Education</h2>
-<table class="news">
-  {%- for e in site.data.education %}
-  <tr><th>{{ e.years }}</th><td><b>{{ e.degree }}</b><br />{{ e.school }}{% if e.note %}<br /><span class="muted">{{ e.note }}</span>{% endif %}</td></tr>
-  {%- endfor %}
-</table>
+<section class="reveal">
+  <h2 class="label-h">Education</h2>
+  <ul class="news">
+    {%- for e in site.data.education %}
+    <li><time>{{ e.years }}</time><p><b>{{ e.degree }}</b><br />{{ e.school }}{% if e.note %}<br /><span class="muted">{{ e.note }}</span>{% endif %}</p></li>
+    {%- endfor %}
+  </ul>
+</section>
 
-<h2>Experience</h2>
-<table class="news">
-  {%- for x in site.data.experience %}
-  <tr><th>{{ x.dates }}</th><td><b>{{ x.role }}</b><br />{{ x.place }}
-    <ul class="details">{% for d in x.details %}<li>{{ d }}</li>{% endfor %}</ul></td></tr>
-  {%- endfor %}
-</table>
+<section class="reveal">
+  <h2 class="label-h">Experience</h2>
+  <ul class="news">
+    {%- for x in site.data.experience %}
+    <li><time>{{ x.dates }}</time><div><p><b>{{ x.role }}</b><br />{{ x.place }}</p>
+      <ul class="details">{% for d in x.details %}<li>{{ d }}</li>{% endfor %}</ul></div></li>
+    {%- endfor %}
+  </ul>
+</section>
 
-<h2>Technical Skills</h2>
-<table class="news">
-  {%- for k in site.data.skills %}
-  <tr><th>{{ k.area }}</th><td>{{ k.items }}</td></tr>
-  {%- endfor %}
-</table>
+<section class="reveal">
+  <h2 class="label-h">Technical skills</h2>
+  <ul class="news">
+    {%- for k in site.data.skills %}
+    <li><time>{{ k.area }}</time><p>{{ k.items }}</p></li>
+    {%- endfor %}
+  </ul>
+</section>
 
-<h2>Awards and Training</h2>
-<table class="news">
-  {%- for w in site.data.awards %}
-  <tr><th>{{ w.date }}</th><td><b>{{ w.title }}</b><br />{{ w.note }}</td></tr>
-  {%- endfor %}
-</table>
+<section class="reveal">
+  <h2 class="label-h">Awards and training</h2>
+  <ul class="news">
+    {%- for w in site.data.awards %}
+    <li><time>{{ w.date }}</time><p><b>{{ w.title }}</b><br />{{ w.note }}</p></li>
+    {%- endfor %}
+  </ul>
+</section>
 
-<h2>Publications</h2>
-<p>See the <a href="/publications/">Publications</a> page.</p>
-
-<h2>Teaching</h2>
-<p>See the <a href="/teaching/">Teaching</a> page.</p>
+<section class="reveal">
+  <h2 class="label-h">Publications and teaching</h2>
+  <p>See the <a href="/publications/">Publications</a> and <a href="/teaching/">Teaching</a> pages.</p>
+</section>

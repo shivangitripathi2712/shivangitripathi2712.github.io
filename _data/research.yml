@@ -1,5 +1,6 @@
 # ─────────────────────────────────────────────────────────────
 # RESEARCH
+#   id:     short name used in links (no spaces)
 #   title:  project name
 #   dates:  time period
 #   text:   2–3 plain sentences
@@ -7,7 +8,8 @@
 #   papers: venue labels from publications.yml (optional)
 # ─────────────────────────────────────────────────────────────
 
-- title: Faithful image captions for safety-critical traffic scenes (MS-CAPS)
+- id: ms-caps
+  title: Faithful image captions for safety-critical traffic scenes (MS-CAPS)
   dates: 2025 – present
   text: >-
     When a vision-language model shortens a caption, it can drop details that
@@ -20,7 +22,8 @@
     - Up to 98% of outputs accepted (49 of 50 scenes) with 62.5% average caption reduction.
   papers: [EACL 2027]
 
-- title: Disaster damage summaries from satellite images
+- id: disaster
+  title: Disaster damage summaries from satellite images
   dates: 2026
   text: >-
     After a disaster, responders need short, correct reports of what was
@@ -31,7 +34,8 @@
     - Built question-answer data from xBD building-damage labels.
   papers: [ICNC 2027]
 
-- title: Hallucinations in clinical speech
+- id: clinical-speech
+  title: Hallucinations in clinical speech
   dates: 2025 – present
   text: >-
     AI systems that write clinical notes from doctor–patient conversations can
@@ -43,7 +47,8 @@
     - Pilot runs showed about 75% hallucination and 80% topic-mismatch rates, motivating stage-by-stage error tracing.
   papers: []
 
-- title: Correcting hallucinations in generated text (REVISE)
+- id: revise
+  title: Correcting hallucinations in generated text (REVISE)
   dates: 2024 – present
   text: >-
     Language models often write paragraphs that mix correct and incorrect
@@ -55,7 +60,8 @@
     - Up to 76.8% factual accuracy on the NQ-Mis benchmark.
   papers: [AITest 2025, DISTILL 2025, CCNC 2026]
 
-- title: Adversarial testing of language models
+- id: adversarial
+  title: Adversarial testing of language models
   dates: 2024
   text: >-
     I measure how small changes to a prompt increase hallucination in open

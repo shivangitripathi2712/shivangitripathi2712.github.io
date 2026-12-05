@@ -1,6 +1,10 @@
-<table class="news">
+{%- comment -%} Pass news_to_show. Items after news_limit (if set) stay hidden until "Show all" is pressed. {%- endcomment -%}
+<ul class="news" id="news-list">
   {%- for n in news_to_show %}
   {%- assign d = n.date | append: "-01" %}
-  <tr><th>{{ d | date: "%b %Y" }}</th><td>{{ n.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% if n.link %} <a href="{{ n.link }}">[link]</a>{% endif %}</td></tr>
+  <li{% if news_limit and forloop.index > news_limit %} class="extra"{% endif %}>
+    <time datetime="{{ n.date }}">{{ d | date: "%b %Y" }}</time>
+    <p>{{ n.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% if n.link %} <a href="{{ n.link }}">Read more</a>{% endif %}</p>
+  </li>
   {%- endfor %}
-</table>
+</ul>
