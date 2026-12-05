@@ -1,10 +1,12 @@
 # ─────────────────────────────────────────────────────────────
 # EXPERIENCE  (newest first)
+#   honor: (optional) an award or grant tied to this role
 # ─────────────────────────────────────────────────────────────
 
 - dates: Aug 2023 – present
   role: Doctoral Researcher and Instructional Assistant
   place: Human AI Synergy Lab, Texas State University
+  honor: "NAIRR Pilot Award: 12,400 GPU hours on NCSA Delta for trustworthy vision-language models (2026 – 2027, PI: Dr. Heena Rathore)"
   details:
     - Lead research on reliable multimodal AI across vision, language, and audio, covering grounding, hallucination detection and correction, robustness, and evaluation.
     - Design and run reproducible Python, PyTorch, and Hugging Face experiments, data pipelines, and benchmarks on multi-GPU servers and the NCSA Delta supercomputer.

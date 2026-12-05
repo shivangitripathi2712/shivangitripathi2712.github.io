@@ -1,5 +1,6 @@
 # ─────────────────────────────────────────────────────────────
 # EDUCATION  (newest first)
+#   honor: (optional) an award earned during this degree
 # ─────────────────────────────────────────────────────────────
 
 - years: Aug 2023 – May 2027 (expected)
@@ -10,6 +11,7 @@
 - years: Jul 2021 – Jul 2023
   degree: M.S. in Electrical Engineering
   school: Indian Institute of Technology (IIT) Jodhpur, India
+  honor: Academic Excellence Award, Branch Rank 2 (2023)
 
 - years: Aug 2017 – May 2021
   degree: B.Tech in Electronics and Communication Engineering

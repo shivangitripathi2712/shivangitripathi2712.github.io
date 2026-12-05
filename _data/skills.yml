@@ -13,3 +13,6 @@
 
 - area: Systems
   items: Linux, Git, Docker, CUDA, multi-GPU and HPC workflows, AWS, GCP, FAISS, Pandas, NumPy
+
+- area: Certification
+  items: Building AI Agents with Multimodal Models, NVIDIA Deep Learning Institute (2025)

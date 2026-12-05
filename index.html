@@ -59,6 +59,7 @@ layout: default
         <h3>{{ e.school | split: "," | first }}</h3>
         <p class="mono small muted">{{ e.years }}</p>
         <p>{{ e.degree }}.{% if e.note %} {{ e.note }}{% endif %}</p>
+        {%- if e.honor %}<p class="honor">★ {{ e.honor }}</p>{% endif %}
       </li>
       {%- endfor %}
     </ul>
@@ -71,6 +72,7 @@ layout: default
         <h3>{{ x.place }}</h3>
         <p class="mono small muted">{{ x.dates }}</p>
         <p>{{ x.role }}.</p>
+        {%- if x.honor %}<p class="honor">★ {{ x.honor }}</p>{% endif %}
       </li>
       {%- endfor %}
     </ul>

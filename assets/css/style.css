@@ -92,7 +92,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .card:hover { border-color: var(--line-2); box-shadow: 0 14px 32px -18px rgba(0,0,0,.8); transform: translateY(-2px); }
 .card h3 { font-size: 16.5px; font-weight: 600; line-height: 1.4; }
 .card .mono { margin: 2px 0 10px; }
-.card p:last-child { color: var(--ink-2); font-size: 15.5px; }
+.card p:not(.mono) { color: var(--ink-2); font-size: 15.5px; }
 
 /* ───────── News / dated lists ───────── */
 .news li { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 14px 0; border-top: 1px solid var(--line); }
@@ -281,3 +281,5 @@ b, strong { color: var(--ink); }
   .contact-form .row { grid-template-columns: 1fr; }
   .contact-title { font-size: 32px; }
 }
+
+.honor, .card p.honor { color: var(--accent-2) !important; font-size: 14.5px; margin-top: 8px; }

@@ -15,7 +15,7 @@ permalink: /cv/
   <h2 class="label-h">Education</h2>
   <ul class="news">
     {%- for e in site.data.education %}
-    <li><time>{{ e.years }}</time><p><b>{{ e.degree }}</b><br />{{ e.school }}{% if e.note %}<br /><span class="muted">{{ e.note }}</span>{% endif %}</p></li>
+    <li><time>{{ e.years }}</time><p><b>{{ e.degree }}</b><br />{{ e.school }}{% if e.note %}<br /><span class="muted">{{ e.note }}</span>{% endif %}{% if e.honor %}<br /><span class="honor">★ {{ e.honor }}</span>{% endif %}</p></li>
     {%- endfor %}
   </ul>
 </section>
@@ -24,7 +24,7 @@ permalink: /cv/
   <h2 class="label-h">Experience</h2>
   <ul class="news">
     {%- for x in site.data.experience %}
-    <li><time>{{ x.dates }}</time><div><p><b>{{ x.role }}</b><br />{{ x.place }}</p>
+    <li><time>{{ x.dates }}</time><div><p><b>{{ x.role }}</b><br />{{ x.place }}{% if x.honor %}<br /><span class="honor">★ {{ x.honor }}</span>{% endif %}</p>
       <ul class="details">{% for d in x.details %}<li>{{ d }}</li>{% endfor %}</ul></div></li>
     {%- endfor %}
   </ul>
@@ -35,15 +35,6 @@ permalink: /cv/
   <ul class="news">
     {%- for k in site.data.skills %}
     <li><time>{{ k.area }}</time><p>{{ k.items }}</p></li>
-    {%- endfor %}
-  </ul>
-</section>
-
-<section class="reveal">
-  <h2 class="label-h">Honors and certifications</h2>
-  <ul class="news">
-    {%- for w in site.data.awards %}
-    <li><time>{{ w.date }}</time><p><b>{{ w.title }}</b><br />{{ w.note }}</p></li>
     {%- endfor %}
   </ul>
 </section>

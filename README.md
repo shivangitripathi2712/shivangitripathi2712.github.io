@@ -8,7 +8,7 @@ Edit one text file on GitHub, click *Commit changes*, and the site updates in ab
 | Updates                            | `_data/news.yml`            |
 | Papers                             | `_data/publications.yml`    |
 | Research projects (full details)   | `_data/research.yml`        |
-| Awards (shown on the CV page)      | `_data/awards.yml`          |
+| Awards                             | `honor:` line in `_data/education.yml` or `_data/experience.yml` |
 | Research interests (home page list)| `_data/interests.yml`       |
 | Guest lectures                     | `_data/teaching.yml`        |
 | TA roles, courses, duties          | `_data/ta.yml`              |
