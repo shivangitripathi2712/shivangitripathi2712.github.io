@@ -8,8 +8,13 @@ permalink: /research/
   <h1 class="page-title">Research projects</h1>
   <p class="lead">
     When a generative AI model produces an answer, a caption, or a clinical note, can we trust it,
-    and if not, can we fix it? I work on this question in the areas below.
+    and if not, can we fix it? I work on this question in the projects below.
   </p>
+  <ol class="toc">
+    {%- for r in site.data.research %}
+    <li><a href="#{{ r.id }}"><span class="num">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>{{ r.title }}</a></li>
+    {%- endfor %}
+  </ol>
 </header>
 {%- for r in site.data.research %}
 <section class="project reveal" id="{{ r.id }}">
@@ -17,13 +22,49 @@ permalink: /research/
   <div>
     <h2>{{ r.title }}</h2>
     <p class="mono small muted">{{ r.dates }}</p>
-    <p>{{ r.text }}</p>
-    {%- if r.results.size > 0 %}
-    <ul class="details">{% for x in r.results %}<li>{{ x }}</li>{% endfor %}</ul>
-    {%- endif %}
+    {%- if r.summary %}<p class="proj-summary">{{ r.summary }}</p>{% endif %}
+
+    <div class="proj-grid">
+      {%- if r.problem %}
+      <div class="proj-block">
+        <h3>The problem</h3>
+        <p>{{ r.problem }}</p>
+      </div>
+      {%- endif %}
+      {%- if r.approach.size > 0 %}
+      <div class="proj-block">
+        <h3>What I did</h3>
+        <ol class="steps">{% for x in r.approach %}<li>{{ x }}</li>{% endfor %}</ol>
+      </div>
+      {%- endif %}
+      {%- if r.setup.size > 0 %}
+      <div class="proj-block">
+        <h3>Data and models</h3>
+        <ul class="details">{% for x in r.setup %}<li>{{ x }}</li>{% endfor %}</ul>
+      </div>
+      {%- endif %}
+      {%- if r.results.size > 0 %}
+      <div class="proj-block">
+        <h3>Key results</h3>
+        <ul class="details">{% for x in r.results %}<li>{{ x }}</li>{% endfor %}</ul>
+      </div>
+      {%- endif %}
+    </div>
+
     {%- if r.papers.size > 0 %}
-    <p class="tags">{% for p in r.papers %}<a class="tag" href="/publications/">{{ p }}</a>{% endfor %}</p>
+    <div class="proj-papers">
+      <h3>Papers</h3>
+      <ul>
+      {%- for key in r.papers %}
+        {%- assign p = site.data.publications | where: "key", key | first %}
+        {%- if p %}
+        <li><span class="tag">{{ p.badge }}</span> <a href="/publications/#{{ p.key }}">{{ p.title }}</a></li>
+        {%- endif %}
+      {%- endfor %}
+      </ul>
+    </div>
     {%- endif %}
+    {%- if r.code %}<p class="cta"><a href="{{ r.code }}">View code <span aria-hidden="true">→</span></a></p>{% endif %}
   </div>
 </section>
 {%- endfor %}

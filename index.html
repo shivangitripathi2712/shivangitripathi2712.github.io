@@ -86,21 +86,3 @@ layout: default
   <button class="more-btn" data-expand="news-list" aria-expanded="false">Show all {{ news_to_show.size }} news items</button>
   {%- endif %}
 </section>
-
-<section class="reveal">
-  <h2 class="label-h">Selected Publications</h2>
-  {%- assign pubs_to_show = site.data.publications | sort: "year" | reverse | slice: 0, 4 %}
-  {% include pub-list.html %}
-  <p class="cta"><a href="/publications/">All publications <span aria-hidden="true">→</span></a></p>
-</section>
-
-{%- if site.data.awards.size > 0 %}
-<section class="reveal">
-  <h2 class="label-h">Honors &amp; Awards</h2>
-  <ul class="plain">
-    {%- for w in site.data.awards %}
-    <li><span>{{ w.title }}</span> <span class="mono small muted">{{ w.date }}</span></li>
-    {%- endfor %}
-  </ul>
-</section>
-{%- endif %}

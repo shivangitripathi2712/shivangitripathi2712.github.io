@@ -1,73 +1,114 @@
 # ─────────────────────────────────────────────────────────────
-# RESEARCH
-#   id:     short name used in links (no spaces)
-#   title:  project name
-#   dates:  time period
-#   text:   2–3 plain sentences
-#   results: optional list of key numbers
-#   papers: venue labels from publications.yml (optional)
+# RESEARCH PROJECTS  (shown on the Research page, in this order)
+#
+#   id:       short name used in links (no spaces)
+#   title:    project name
+#   dates:    time period
+#   summary:  one or two plain sentences (shown at the top of the project)
+#   problem:  why this matters
+#   approach: list of steps (what I did)
+#   setup:    list of datasets, models, and tools
+#   results:  list of key numbers
+#   papers:   list of paper keys from publications.yml
+#   code:     (optional) link to code
+# Any field can be left out; empty parts are hidden automatically.
 # ─────────────────────────────────────────────────────────────
 
 - id: ms-caps
-  title: Faithful image captions for safety-critical traffic scenes (MS-CAPS)
+  title: "MS-CAPS: Minimal sufficient image captions for traffic scenes"
   dates: 2025 – present
-  text: >-
-    When a vision-language model shortens a caption, it can drop details that
-    matter for safety, such as a pedestrian or a traffic signal. MS-CAPS uses a
-    knowledge graph to shorten traffic-scene captions to a minimal sufficient
-    form, and checks each caption by asking an image generator (FLUX.1-dev) to
-    rebuild the scene from it.
+  summary: >-
+    A method that shortens image captions from vision-language models while
+    keeping every detail that matters for driving safety.
+  problem: >-
+    Vision-language models write long captions for traffic images. When these
+    captions are shortened, important details such as a pedestrian, a traffic
+    light, or a stopped vehicle can be lost or changed. In safety-critical
+    settings, a short caption that drops one of these details is a hallucination
+    by omission.
+  approach:
+    - Build a knowledge graph of the objects in the scene and how they relate to each other.
+    - Use the graph to shorten the caption in two stages, keeping only the facts needed to describe the scene safely.
+    - Check each short caption by asking an image generator to rebuild the scene from the caption alone, then compare the rebuilt image with the original.
+  setup:
+    - "Datasets: 150 real traffic scenes from Vehicle-centric, CoDA-LM, and NuInteract (50 from each)."
+    - "Models: Qwen2.5-VL, GPT-4o, and Gemini 2.5 Pro as captioners; FLUX.1-dev to rebuild scenes."
   results:
-    - Evaluated on 150 real-world scenes from Vehicle-centric, CoDA-LM, and NuInteract with Qwen2.5-VL, GPT-4o, and Gemini.
-    - Up to 98% of outputs accepted (49 of 50 scenes) with 62.5% average caption reduction.
-  papers: [EACL 2027]
+    - Up to 98% of shortened captions accepted (49 of 50 scenes).
+    - 62.5% average reduction in caption length.
+  papers: [tripathi2027mscaps]
+  code: https://github.com/shivangitripathi2712/MS-CAPS
 
 - id: disaster
   title: Disaster damage summaries from satellite images
   dates: 2026
-  text: >-
-    After a disaster, responders need short, correct reports of what was
-    damaged and where. I study how vision-language models read before-and-after
-    satellite images, and which damage representations help them report damage
-    type, location, and building counts without making things up.
+  summary: >-
+    A study of how well vision-language models can read before-and-after
+    satellite images and report disaster damage correctly.
+  problem: >-
+    After a disaster, responders need short and correct reports: what was
+    damaged, where, and how many buildings. Vision-language models can write
+    these reports, but they may miss damage or make up details.
+  approach:
+    - Use pre-disaster and post-disaster satellite images together with building damage labels.
+    - Keep every region that has any destroyed or majorly damaged building.
+    - Turn the damage labels into question-answer pairs about damage type, location, and building counts.
+    - Compare different ways of showing the damage to the model, such as damage heatmaps, and measure which ones lead to accurate summaries.
+  setup:
+    - "Dataset: xBD building damage dataset (pre- and post-disaster images with damage labels)."
+  papers: [tripathi2027icnc]
+
+- id: revise
+  title: "REVISE: Detecting and correcting hallucinations in generated text"
+  dates: 2024 – present
+  summary: >-
+    A framework that finds wrong statements in paragraphs written by large
+    language models and fixes only those statements.
+  problem: >-
+    Language models often write paragraphs that mix correct and incorrect
+    statements. Rewriting the whole paragraph can introduce new errors and
+    change parts that were already correct.
+  approach:
+    - Split a paragraph into single claims.
+    - Retrieve outside evidence for each claim and check whether the evidence supports it.
+    - Detect wrong claims by combining four checks: a trained classifier, meaning similarity, logical entailment, and an LLM judge.
+    - Rewrite only the unsupported claims, so the rest of the paragraph stays the same.
+    - Adapt the pipeline for networks and edge devices, where bandwidth, delay, and computing power are limited.
+  setup:
+    - "Datasets: 1,400+ passages from Natural Questions and SQuAD, including the NQ-Mis benchmark."
   results:
-    - Built question-answer data from xBD building-damage labels.
-  papers: [ICNC 2027]
+    - Up to 76.8% factual accuracy on NQ-Mis.
+  papers: [tripathi2025revise, tripathi2025distill, tripathi2026ccnc]
+
+- id: adversarial
+  title: Hallucination under adversarial attacks
+  dates: 2024
+  summary: >-
+    A study of how small, targeted changes to a prompt make open language
+    models produce more hallucinations.
+  problem: >-
+    Detection and correction methods are usually tested on normal prompts. In
+    real use, prompts can be changed on purpose to push a model into making
+    things up.
+  approach:
+    - Apply adversarial changes to prompts given to open language models.
+    - Measure how often the attacks succeed and how much they increase hallucination.
+  setup:
+    - "Models: Vicuna-7B and LLaMA-2-7B-chat."
+  results:
+    - Attacks succeeded up to 92.53% of the time.
+  papers: [tripathi2024mobisecserv]
 
 - id: clinical-speech
   title: Hallucinations in clinical speech
   dates: 2025 – present
-  text: >-
+  summary: >-
+    Ongoing work on errors made by AI systems that write clinical notes from
+    doctor–patient conversations.
+  problem: >-
     AI systems that write clinical notes from doctor–patient conversations can
     turn a listening mistake, such as a misheard drug name, into a false
-    statement in the note. I compare speech-to-text-then-LLM systems with
-    models that listen to audio directly, and trace where each error starts.
-  results:
-    - Evaluation pipeline on 57 doctor–patient consultations (PriMock57).
-    - Pilot runs showed about 75% hallucination and 80% topic-mismatch rates, motivating stage-by-stage error tracing.
-  papers: []
-
-- id: revise
-  title: Correcting hallucinations in generated text (REVISE)
-  dates: 2024 – present
-  text: >-
-    Language models often write paragraphs that mix correct and incorrect
-    statements. REVISE splits a paragraph into individual claims, checks each
-    claim against retrieved evidence, and rewrites only the claims that are not
-    supported, keeping the rest of the paragraph the same.
-  results:
-    - Evaluated on 1,400+ passages from Natural Questions and SQuAD.
-    - Up to 76.8% factual accuracy on the NQ-Mis benchmark.
-  papers: [AITest 2025, DISTILL 2025, CCNC 2026]
-
-- id: adversarial
-  title: Adversarial testing of language models
-  dates: 2024
-  text: >-
-    I measure how small changes to a prompt increase hallucination in open
-    language models, so that detection and correction methods can be tested
-    under realistic pressure.
-  results:
-    - Attacks on Vicuna-7B and LLaMA-2-7B-chat succeeded up to 92.53% of the time.
-  papers: [MobiSecServ 2024]
-
+    statement in the note.
+  approach:
+    - Compare systems that first convert speech to text and then use a language model with models that listen to the audio directly.
+    - Trace where each error starts.

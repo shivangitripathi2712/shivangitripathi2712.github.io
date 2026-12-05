@@ -1,6 +1,6 @@
 <ol class="pubs">
   {%- for p in pubs_to_show %}
-  <li class="pub">
+  <li class="pub" id="{{ p.key }}">
     <div class="pub-tile" aria-hidden="true">
       <span class="pub-badge">{{ p.badge | split: " " | first }}</span>
       <span class="pub-year">{{ p.year }}</span>
