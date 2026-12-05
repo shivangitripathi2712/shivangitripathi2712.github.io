@@ -31,6 +31,7 @@
         <a href="/awards/" {% if page.url == "/awards/" %}class="current"{% endif %}>Awards</a>
         <a href="/teaching/" {% if page.url == "/teaching/" %}class="current"{% endif %}>Teaching</a>
         <a href="/cv/" {% if page.url == "/cv/" %}class="current"{% endif %}>CV</a>
+        <a href="/contact/" {% if page.url == "/contact/" %}class="current"{% endif %}>Contact</a>
       </nav>
     </div>
   </header>
@@ -79,6 +80,22 @@
         b.setAttribute('aria-expanded', open);
       });
     });
+    // copy email button
+    document.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var done = function () { var t = b.textContent; b.textContent = 'Copied!'; setTimeout(function () { b.textContent = t; }, 1600); };
+        if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute('data-copy')).then(done, done); else done();
+      });
+    });
+    // thank-you note after sending
+    if (/[?&]sent=1/.test(location.search)) document.querySelectorAll('.sent-note').forEach(function (n) { n.hidden = false; });
+    // click a diagram to see it large
+    var lb = document.createElement('div'); lb.className = 'lightbox'; lb.innerHTML = '<img alt="" />'; document.body.appendChild(lb);
+    document.querySelectorAll('a.zoom').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); lb.querySelector('img').src = a.getAttribute('href'); lb.querySelector('img').alt = (a.querySelector('img') || {}).alt || ''; lb.classList.add('open'); });
+    });
+    lb.addEventListener('click', function () { lb.classList.remove('open'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
   })();
   </script>
 </body>

@@ -10,7 +10,8 @@ Edit one text file on GitHub, click *Commit changes*, and the site updates in ab
 | Research projects (full details)   | `_data/research.yml`        |
 | Honors & Awards page               | `_data/awards.yml`          |
 | Research interests (home page list)| `_data/interests.yml`       |
-| Teaching                           | `_data/teaching.yml`        |
+| Guest lectures                     | `_data/teaching.yml`        |
+| TA roles, courses, duties          | `_data/ta.yml`              |
 | Experience                         | `_data/experience.yml`      |
 | Education                          | `_data/education.yml`       |
 | Name, email, links, advisor link, CV PDF | `_config.yml`         |
@@ -28,6 +29,12 @@ Items are sorted by date automatically. Only the month is shown.
 
 ## Add a paper
 Copy one block in `_data/publications.yml` and edit it. Add `pdf:` or `code:` links to show those buttons.
+To show the paper's method diagram, put the image in `assets/img/papers/` and set `image:` to its path.
+The Research page shows the diagram of the first paper listed for each project.
+
+## Contact form
+The message box on the home and Contact pages sends messages to `contact_email` in `_config.yml` through formsubmit.co.
+The first message sends you an activation email; click *Activate Form* once, and later messages arrive directly.
 
 
 ## Research interests
@@ -38,6 +45,6 @@ YAML is picky about spaces: keep the same indentation as the other items, and do
 If the site stops updating, open the repo's **Actions** tab to see the error message.
 
 ## Pages
-- `index.html` — home (bio, research interests, education/experience, news with a "Show all" button)
-- `research.html` (project details), `publications.html`, `awards.html`, `teaching.html`, `cv.html`, `news.html`
+- `index.html` — home (bio, research interests, education/experience, news with a "Show all" button, contact box)
+- `research.html` (project details), `publications.html`, `awards.html`, `teaching.html`, `cv.html`, `contact.html`, `news.html`
 - To change the bio text, edit `index.html` (the paragraphs near the top).

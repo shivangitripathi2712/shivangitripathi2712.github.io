@@ -1,11 +1,14 @@
 <ol class="pubs">
   {%- for p in pubs_to_show %}
   <li class="pub" id="{{ p.key }}">
-    <div class="pub-tile" aria-hidden="true">
-      <span class="pub-badge">{{ p.badge | split: " " | first }}</span>
-      <span class="pub-year">{{ p.year }}</span>
-    </div>
+    {%- if p.image %}
+    <a class="pub-fig zoom" href="{{ p.image }}" aria-label="Enlarge method diagram">
+      <img src="{{ p.image }}" alt="Method diagram for {{ p.title }}" loading="lazy" />
+      <span class="zoom-hint">Click to enlarge</span>
+    </a>
+    {%- endif %}
     <div class="pub-body">
+      <p class="pub-meta"><span class="tag">{{ p.badge }}</span></p>
       <h3>{% if p.pdf and p.pdf != "" %}<a href="{{ p.pdf }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
       <p class="pub-authors">
       {%- for name in p.authors -%}
@@ -13,14 +16,15 @@
       {%- endfor -%}
       </p>
       <p class="pub-venue">{{ p.venue }}, {{ p.year }}</p>
-      {%- if include.summary and p.summary %}<p class="pub-summary">{{ p.summary }}</p>{% endif %}
-      {%- if p.pdf != "" or p.code != "" or p.slides %}
+      {%- if p.summary %}<p class="pub-summary">{{ p.summary }}</p>{% endif %}
       <p class="pub-links">
         {%- if p.pdf and p.pdf != "" %}<a href="{{ p.pdf }}">PDF</a>{% endif %}
         {%- if p.code and p.code != "" %}<a href="{{ p.code }}">Code</a>{% endif %}
         {%- if p.slides and p.slides != "" %}<a href="{{ p.slides }}">Slides</a>{% endif %}
+        {%- assign proj = false %}
+        {%- for rp in site.data.research %}{% if rp.papers contains p.key %}{% assign proj = rp %}{% break %}{% endif %}{% endfor %}
+        {%- if proj %}<a href="/research/#{{ proj.id }}">Project details</a>{% endif %}
       </p>
-      {%- endif %}
     </div>
   </li>
   {%- endfor %}

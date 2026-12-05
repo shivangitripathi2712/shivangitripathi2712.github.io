@@ -5,6 +5,7 @@
 #   authors: list of names in order. Your name is bolded automatically.
 #   badge:   short venue label shown as a tag, e.g. "EACL 2027"
 #   venue:   full venue name (also used for the BibTeX)
+#   image:   method diagram shown with the paper (put the file in assets/img/papers/)
 #   pdf / code / slides: optional links. A button appears only if filled in.
 #   key:     a short unique id, used for the BibTeX entry
 #
@@ -20,8 +21,9 @@
     Shows how to shorten an image caption to only the details that matter for
     driving safety, and checks the result by asking an image generator to
     rebuild the scene from the caption alone.
+  image: /assets/img/papers/tripathi2027mscaps.png
   pdf: ""
-  code: ""
+  code: "https://github.com/shivangitripathi2712/MS-CAPS"
 
 - key: tripathi2027icnc
   year: 2027
@@ -33,6 +35,7 @@
     Tests how well vision-language models describe disaster damage from
     before-and-after satellite images, and which ways of showing the damage
     help them report its type, location, and number of damaged buildings.
+  image: /assets/img/papers/tripathi2027icnc.svg
   pdf: ""
   code: ""
 
@@ -45,6 +48,7 @@
   summary: >-
     Detects hallucinated paragraphs when language models run on networks and
     edge devices, where bandwidth, delay, and computing power are limited.
+  image: /assets/img/papers/tripathi2026ccnc.svg
   pdf: ""
   code: ""
 
@@ -58,6 +62,7 @@
     Combines four kinds of checks (a trained classifier, meaning similarity,
     logical entailment, and an LLM judge) to find wrong paragraphs and guide
     how they are fixed.
+  image: /assets/img/papers/tripathi2025distill.svg
   pdf: ""
   code: ""
 
@@ -71,8 +76,9 @@
     Breaks a paragraph into single claims, checks each one against outside
     evidence, and rewrites only the claims that are wrong, so the rest of the
     text stays as it was.
+  image: /assets/img/papers/tripathi2025revise.png
   pdf: ""
-  code: ""
+  code: "https://github.com/shivangitripathi2712/long_output_misinformation_revision"
 
 - key: tripathi2024mobisecserv
   year: 2024
@@ -83,5 +89,6 @@
   summary: >-
     Measures how much more often open models such as Vicuna-7B and
     LLaMA-2-7B-chat make things up when their prompts are subtly attacked.
+  image: /assets/img/papers/tripathi2024mobisecserv.svg
   pdf: ""
-  code: ""
+  code: "https://github.com/shivangitripathi2712/hallucination_under_adversarial_attack"

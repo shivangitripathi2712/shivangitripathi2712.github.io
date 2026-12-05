@@ -27,12 +27,16 @@
     settings, a short caption that drops one of these details is a hallucination
     by omission.
   approach:
-    - Build a knowledge graph of the objects in the scene and how they relate to each other.
-    - Use the graph to shorten the caption in two stages, keeping only the facts needed to describe the scene safely.
-    - Check each short caption by asking an image generator to rebuild the scene from the caption alone, then compare the rebuilt image with the original.
+    - "Build a reference graph: a vision-language model lists the objects, attributes, relations, and readable text (plates, signs) in the image."
+    - "Set a baseline: FLUX.1-dev redraws the image from the full caption, and the gap between this image and the original sets how much quality loss is allowed."
+    - "Choose what must be kept: strict anchors (exact text such as license plates) and soft anchors (key objects and relations, in any wording)."
+    - "Write shorter captions guided by the anchors, at 15% to 55% of the original length."
+    - "Redraw an image from each short caption and score it on image faithfulness, caption faithfulness, and graph faithfulness."
+    - "Keep the shortest caption that passes all checks. If none pass, keep the original caption."
   setup:
     - "Datasets: 150 real traffic scenes from Vehicle-centric, CoDA-LM, and NuInteract (50 from each)."
-    - "Models: Qwen2.5-VL, GPT-4o, and Gemini 2.5 Pro as captioners; FLUX.1-dev to rebuild scenes."
+    - "Models: Qwen2.5-VL for scene graphs and rewriting; GPT-4o and Gemini 2.5 Pro as other rewriters; FLUX.1-dev to redraw scenes."
+    - "Scores: CLIP, DINOv2, and LPIPS for images; BERTScore and CLIPScore for captions; graph recall for objects and relations."
   results:
     - Up to 98% of shortened captions accepted (49 of 50 scenes).
     - 62.5% average reduction in caption length.
@@ -69,16 +73,18 @@
     statements. Rewriting the whole paragraph can introduce new errors and
     change parts that were already correct.
   approach:
-    - Split a paragraph into single claims.
-    - Retrieve outside evidence for each claim and check whether the evidence supports it.
-    - Detect wrong claims by combining four checks: a trained classifier, meaning similarity, logical entailment, and an LLM judge.
-    - Rewrite only the unsupported claims, so the rest of the paragraph stays the same.
-    - Adapt the pipeline for networks and edge devices, where bandwidth, delay, and computing power are limited.
+    - "Split the long paragraph into single statements."
+    - "Write fact-checking questions for each statement."
+    - "Retrieve evidence for each question from outside sources, and keep the top 5 most relevant pieces."
+    - "An agreement gate checks whether the evidence supports the statement. Wrong statements are rewritten using the evidence; correct ones are kept."
+    - "Each revised sentence is passed on as context for the next one, and all sentences are joined into the final revised paragraph."
+    - "Follow-up work detects wrong paragraphs by combining four checks (a trained classifier, meaning similarity, logical entailment, and an LLM judge), and adapts the method to networks and edge devices with limited bandwidth, delay, and computing power."
   setup:
     - "Datasets: 1,400+ passages from Natural Questions and SQuAD, including the NQ-Mis benchmark."
   results:
     - Up to 76.8% factual accuracy on NQ-Mis.
   papers: [tripathi2025revise, tripathi2025distill, tripathi2026ccnc]
+  code: https://github.com/shivangitripathi2712/long_output_misinformation_revision
 
 - id: adversarial
   title: Hallucination under adversarial attacks
@@ -91,13 +97,15 @@
     real use, prompts can be changed on purpose to push a model into making
     things up.
   approach:
-    - Apply adversarial changes to prompts given to open language models.
-    - Measure how often the attacks succeed and how much they increase hallucination.
+    - Change prompts in ways that push the model, such as out-of-distribution prompts and weak semantic prompts.
+    - Replace tokens in the prompt step by step, keeping the changes that make a target wrong answer more likely.
+    - Measure how often the attacks succeed and whether the answers become wrong, misleading, or made up.
   setup:
     - "Models: Vicuna-7B and LLaMA-2-7B-chat."
   results:
     - Attacks succeeded up to 92.53% of the time.
   papers: [tripathi2024mobisecserv]
+  code: https://github.com/shivangitripathi2712/hallucination_under_adversarial_attack
 
 - id: clinical-speech
   title: Hallucinations in clinical speech

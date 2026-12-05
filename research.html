@@ -23,6 +23,13 @@ permalink: /research/
     <h2>{{ r.title }}</h2>
     <p class="mono small muted">{{ r.dates }}</p>
     {%- if r.summary %}<p class="proj-summary">{{ r.summary }}</p>{% endif %}
+    {%- assign fig_paper = site.data.publications | where: "key", r.papers[0] | first %}
+    {%- if fig_paper.image %}
+    <figure class="proj-fig">
+      <a class="zoom" href="{{ fig_paper.image }}"><img src="{{ fig_paper.image }}" alt="Method overview of {{ r.title }}" loading="lazy" /></a>
+      <figcaption>Method overview{% if r.papers.size > 1 %} ({{ fig_paper.badge }}){% endif %}. Click to enlarge.</figcaption>
+    </figure>
+    {%- endif %}
 
     <div class="proj-grid">
       {%- if r.problem %}

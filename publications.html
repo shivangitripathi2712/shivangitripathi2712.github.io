@@ -14,6 +14,6 @@ permalink: /publications/
 <section class="reveal">
   <h2 class="label-h">{{ y }}</h2>
   {%- assign pubs_to_show = pubs_sorted | where: "year", y %}
-  {% include pub-list.html summary=true %}
+  {% include pub-list.html %}
 </section>
 {%- endfor %}

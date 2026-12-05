@@ -6,8 +6,29 @@ permalink: /teaching/
 <header class="page-head reveal">
   <p class="label">Teaching</p>
   <h1 class="page-title">Teaching</h1>
-  <p class="lead">Doctoral Instructional Assistant, Department of Computer Science, Texas State University (Aug 2023 – present).</p>
+  <p class="lead">I have supported computer science courses at Texas State University since 2023, from first-year programming to computer security, and I give guest lectures on the safety of large language models.</p>
 </header>
+
+{%- for t in site.data.ta %}
+<section class="reveal">
+  <h2 class="label-h">Teaching assistant</h2>
+  <div class="ta-card">
+    <div class="ta-head">
+      <div>
+        <h3>{{ t.role }}</h3>
+        <p class="muted">{{ t.place }}</p>
+      </div>
+      <p class="mono small muted">{{ t.dates }}</p>
+    </div>
+    {%- if t.courses.size > 0 %}
+    <p class="tags">{% if t.courses_dates %}<span class="mono small muted">Courses, {{ t.courses_dates }}:</span>{% endif %}{% for c in t.courses %}<span class="tag">{{ c }}</span>{% endfor %}</p>
+    {%- endif %}
+    <h4>Duties</h4>
+    <ul class="details">{% for d in t.duties %}<li>{{ d }}</li>{% endfor %}</ul>
+  </div>
+</section>
+{%- endfor %}
+
 <section class="reveal">
   <h2 class="label-h">Guest lectures</h2>
   <ul class="news">

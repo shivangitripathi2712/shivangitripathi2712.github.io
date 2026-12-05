@@ -1,0 +1,18 @@
+# ─────────────────────────────────────────────────────────────
+# TEACHING ASSISTANT ROLES  (newest first)
+#   role, dates, place, courses (list), duties (list)
+# ─────────────────────────────────────────────────────────────
+
+- role: Doctoral Instructional Assistant
+  dates: Aug 2023 – present
+  place: Department of Computer Science, Texas State University
+  courses_dates: Fall 2023 – Spring 2025
+  courses:
+    - Computer Security (CS 4318)
+    - Introduction to C++ (CS 1428)
+  duties:
+    - Designed homework assignments for the courses.
+    - Led lab sessions and helped students debug their code.
+    - Graded assignments and exams, and wrote feedback for each student.
+    - Mentored students on course topics and assignments.
+    - Gave guest lectures on hallucination and security attacks on large language models.
