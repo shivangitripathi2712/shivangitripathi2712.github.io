@@ -24,6 +24,7 @@ permalink: /about-me/
     <h3><i>{{ ab.book_title }}</i></h3>
     <p class="muted">by {{ ab.book_author }}</p>
     {%- if ab.book_note %}<p>{{ ab.book_note }}</p>{% endif %}
+    {%- if ab.now_reading %}<p class="now-reading"><span class="mono small">Now reading</span> {{ ab.now_reading }}</p>{% endif %}
   </div>
 </section>
 

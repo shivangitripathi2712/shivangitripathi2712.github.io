@@ -297,3 +297,5 @@ b, strong { color: var(--ink); }
 .book-card h3 { font-family: var(--serif); font-weight: 600; font-size: 26px; color: var(--ink); }
 .book-card p:not(.label-h) { color: var(--ink-2); margin-top: 8px; }
 @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } .quote-card blockquote { font-size: 21px; } }
+.now-reading { margin-top: 16px !important; padding-top: 14px; border-top: 1px solid var(--line); }
+.now-reading .mono { color: var(--accent-2); margin-right: 8px; }
