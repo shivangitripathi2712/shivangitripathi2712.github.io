@@ -14,7 +14,7 @@
   <form class="contact-form" action="https://formsubmit.co/{{ ce }}" method="POST">
     <input type="hidden" name="_subject" value="New message from your website" />
     <input type="hidden" name="_template" value="table" />
-    <input type="hidden" name="_next" value="{{ site.url }}/contact/?sent=1" />
+    <input type="hidden" name="_next" value="{{ site.url }}/?sent=1#contact" />
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <div class="row">
       <label>Your name<input type="text" name="name" required autocomplete="name" /></label>
