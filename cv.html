@@ -3,6 +3,7 @@ layout: default
 title: CV
 permalink: /cv/
 ---
+{%- capture lab_link %}<a href="{{ site.author.lab_url }}">{{ site.author.lab }}</a>{% endcapture -%}
 <header class="page-head reveal">
   <p class="label">Curriculum vitae</p>
   <h1 class="page-title">CV</h1>
@@ -24,7 +25,7 @@ permalink: /cv/
   <h2 class="label-h">Experience</h2>
   <ul class="news">
     {%- for x in site.data.experience %}
-    <li><time>{{ x.dates }}</time><div><p><b>{{ x.role }}</b><br />{{ x.place }}{% if x.honor %}<br /><span class="honor">★ {{ x.honor }}</span>{% endif %}</p>
+    <li><time>{{ x.dates }}</time><div><p><b>{{ x.role }}</b><br />{{ x.place | replace: site.author.lab, lab_link }}{% if x.honor %}<br /><span class="honor">★ {{ x.honor }}</span>{% endif %}</p>
       <ul class="details">{% for d in x.details %}<li>{{ d }}</li>{% endfor %}</ul></div></li>
     {%- endfor %}
   </ul>

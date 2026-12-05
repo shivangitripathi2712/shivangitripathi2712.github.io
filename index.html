@@ -3,6 +3,7 @@ layout: default
 ---
 {%- assign a = site.author -%}
 {%- assign name_parts = a.name | split: " " -%}
+{%- capture lab_link %}<a href="{{ a.lab_url }}">{{ a.lab }}</a>{% endcapture -%}
 <section class="hero">
   <div class="hero-side reveal">
     <img class="photo" src="{{ a.photo }}" alt="Portrait of {{ a.name }}" width="800" height="1241" />
@@ -19,7 +20,7 @@ layout: default
     <div class="bio">
       <p>
         I am a Ph.D. candidate in Computer Science at <a href="{{ a.school_url }}">{{ a.school }}</a>,
-        where I work in the {{ a.lab }} with my advisor <a href="{{ a.advisor_url }}">{{ a.advisor }}</a>.
+        where I work in the <a href="{{ a.lab_url }}">{{ a.lab }}</a> with my advisor <a href="{{ a.advisor_url }}">{{ a.advisor }}</a>.
       </p>
       <p>
         My research focuses on making generative AI more trustworthy. Large language models and
@@ -68,7 +69,7 @@ layout: default
     <ul class="cards">
       {%- for x in site.data.experience %}
       <li class="card">
-        <h3>{{ x.place }}</h3>
+        <h3>{{ x.place | replace: a.lab, lab_link }}</h3>
         <p class="mono small muted">{{ x.dates }}</p>
         <p>{{ x.role }}.</p>
         {%- if x.honor %}<p class="honor">★ {{ x.honor }}</p>{% endif %}
