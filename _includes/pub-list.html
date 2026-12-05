@@ -1,12 +1,6 @@
 <ol class="pubs">
   {%- for p in pubs_to_show %}
   <li class="pub" id="{{ p.key }}">
-    {%- if p.image %}
-    <a class="pub-fig zoom" href="{{ p.image }}" aria-label="Enlarge method diagram">
-      <img src="{{ p.image }}" alt="Method diagram for {{ p.title }}" loading="lazy" />
-      <span class="zoom-hint">Click to enlarge</span>
-    </a>
-    {%- endif %}
     <div class="pub-body">
       <p class="pub-meta"><span class="tag">{{ p.badge }}</span></p>
       <h3>{% if p.pdf and p.pdf != "" %}<a href="{{ p.pdf }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>

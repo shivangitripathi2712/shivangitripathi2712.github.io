@@ -29,11 +29,10 @@ Items are sorted by date automatically. Only the month is shown.
 
 ## Add a paper
 Copy one block in `_data/publications.yml` and edit it. Add `pdf:` or `code:` links to show those buttons.
-To show the paper's method diagram, put the image in `assets/img/papers/` and set `image:` to its path.
-The Research page shows the diagram of the first paper listed for each project.
+To show a method diagram on the Research page, put the image in `assets/img/papers/` and set `image:` on the first paper listed for that project.
 
 ## Contact form
-The message box at the end of the home page sends messages to `contact_email` in `_config.yml` through formsubmit.co.
+The message box on the Contact page sends messages to `contact_email` in `_config.yml` through formsubmit.co.
 The first message sends you an activation email; click *Activate Form* once, and later messages arrive directly.
 
 
@@ -45,6 +44,6 @@ YAML is picky about spaces: keep the same indentation as the other items, and do
 If the site stops updating, open the repo's **Actions** tab to see the error message.
 
 ## Pages
-- `index.html` — home (bio, research interests, education/experience, news with a "Show all" button, contact box)
-- `research.html` (project details), `publications.html`, `teaching.html`, `cv.html`, `news.html`
+- `index.html` — home (bio, research interests, education/experience, news with a "Show all" button)
+- `research.html` (project details), `publications.html`, `teaching.html`, `cv.html`, `contact.html`, `news.html`
 - To change the bio text, edit `index.html` (the paragraphs near the top).

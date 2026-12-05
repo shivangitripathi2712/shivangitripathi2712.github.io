@@ -106,7 +106,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
 /* ───────── Publications ───────── */
 .pubs { display: grid; gap: 18px; }
-.pub { background: var(--soft); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; padding: 22px; align-items: start; border: 1px solid var(--line); border-radius: 8px; transition: border-color .25s, box-shadow .25s; }
+.pub { background: var(--soft); display: block; padding: 22px 26px; border: 1px solid var(--line); border-radius: 8px; transition: border-color .25s, box-shadow .25s; }
 .pub:hover { border-color: var(--line-2); box-shadow: 0 14px 32px -18px rgba(0,0,0,.8); }
 .pub-tile { aspect-ratio: 4 / 3; border-radius: 6px; background: linear-gradient(145deg, rgba(159,194,255,.14), rgba(230,200,143,.08)); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8px; }
 .pub-badge { font-family: var(--serif); font-size: 21px; color: var(--accent-2); line-height: 1.1; word-break: break-word; }
@@ -281,3 +281,5 @@ b, strong { color: var(--ink); }
 .honor, .card p.honor { color: var(--accent-2) !important; font-size: 14.5px; margin-top: 8px; }
 
 .contact-box .contact { margin-top: 22px; }
+
+.contact-page { margin-top: 8px; }

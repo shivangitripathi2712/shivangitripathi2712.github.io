@@ -5,7 +5,8 @@
 #   authors: list of names in order. Your name is bolded automatically.
 #   badge:   short venue label shown as a tag, e.g. "EACL 2027"
 #   venue:   full venue name (also used for the BibTeX)
-#   image:   method diagram shown with the paper (put the file in assets/img/papers/)
+#   image:   method diagram, shown on the Research page for the first paper of each project
+#            (put the file in assets/img/papers/)
 #   pdf / code / slides: optional links. A button appears only if filled in.
 #   key:     a short unique id, used for the BibTeX entry
 #
@@ -48,7 +49,6 @@
   summary: >-
     Detects hallucinated paragraphs when language models run on networks and
     edge devices, where bandwidth, delay, and computing power are limited.
-  image: /assets/img/papers/tripathi2026ccnc.svg
   pdf: ""
   code: ""
 
@@ -62,7 +62,6 @@
     Combines four kinds of checks (a trained classifier, meaning similarity,
     logical entailment, and an LLM judge) to find wrong paragraphs and guide
     how they are fixed.
-  image: /assets/img/papers/tripathi2025distill.svg
   pdf: ""
   code: ""
 

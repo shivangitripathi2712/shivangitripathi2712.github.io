@@ -1,7 +1,7 @@
 {%- assign ce = site.author.contact_email -%}
 <div class="contact-box">
   <div class="contact-intro">
-    <h2 class="contact-title">Contact</h2>
+    <h1 class="contact-title">Contact</h1>
     <p>If you have questions about my research or publications, please feel free to reach out through the form or by email.</p>
     <div class="mailbox">
       <span class="mono small muted">Email</span>
@@ -15,7 +15,7 @@
   <form class="contact-form" action="https://formsubmit.co/{{ ce }}" method="POST">
     <input type="hidden" name="_subject" value="Message from academic website" />
     <input type="hidden" name="_template" value="table" />
-    <input type="hidden" name="_next" value="{{ site.url }}/?sent=1#contact" />
+    <input type="hidden" name="_next" value="{{ site.url }}/contact/?sent=1" />
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <div class="row">
       <label>Your name<input type="text" name="name" required autocomplete="name" /></label>
