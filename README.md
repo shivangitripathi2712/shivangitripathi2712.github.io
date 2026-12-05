@@ -16,6 +16,7 @@ Edit one text file on GitHub, click *Commit changes*, and the site updates in ab
 | Education                          | `_data/education.yml`       |
 | Name, email, links, advisor link, CV PDF | `_config.yml`         |
 | Photo                              | replace `assets/img/profile.jpg` |
+| About Me page (hobbies, quote, book) | `_data/about.yml`       |
 
 ## Add an update
 Open `_data/news.yml`, click the pencil icon, and paste this anywhere in the list:

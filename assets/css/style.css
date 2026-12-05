@@ -287,3 +287,13 @@ b, strong { color: var(--ink); }
 .news .details { margin-top: 10px; padding-left: 20px; }
 .news .details li { display: list-item; padding: 3px 0; border: 0; color: var(--ink-2); }
 .news > li > div > p { color: var(--ink-2); }
+
+/* ───────── About me ───────── */
+.about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; }
+.about-card { background: var(--ombre); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; margin: 0; }
+.about-card .label-h { margin-bottom: 16px; }
+.quote-card blockquote { font-family: var(--serif); font-style: italic; font-size: 25px; line-height: 1.4; color: var(--ink); }
+.quote-card figcaption { font-family: var(--mono); font-size: 13.5px; color: var(--accent); margin-top: 16px; }
+.book-card h3 { font-family: var(--serif); font-weight: 600; font-size: 26px; color: var(--ink); }
+.book-card p:not(.label-h) { color: var(--ink-2); margin-top: 8px; }
+@media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } .quote-card blockquote { font-size: 21px; } }

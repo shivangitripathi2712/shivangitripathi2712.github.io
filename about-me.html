@@ -3,14 +3,30 @@ layout: default
 title: About Me
 permalink: /about-me/
 ---
+{%- assign ab = site.data.about -%}
 <header class="page-head reveal">
   <p class="label">About me</p>
   <h1 class="page-title">Outside of research</h1>
 </header>
+
 <section class="reveal prose">
-  <p>
-    Outside of research, I go to the gym regularly and enjoy lifting weights. I also enjoy
-    semi-classical Indian dance, especially Bharatanatyam, and I like hiking and playing badminton.
-  </p>
+  <p>{{ ab.text }}</p>
+</section>
+
+<section class="reveal about-grid">
+  <figure class="about-card quote-card">
+    <p class="label-h">Favorite quote</p>
+    <blockquote>“{{ ab.quote }}”</blockquote>
+    <figcaption>— {{ ab.quote_author }}</figcaption>
+  </figure>
+  <div class="about-card book-card">
+    <p class="label-h">Favorite book</p>
+    <h3><i>{{ ab.book_title }}</i></h3>
+    <p class="muted">by {{ ab.book_author }}</p>
+    {%- if ab.book_note %}<p>{{ ab.book_note }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="reveal">
   <p class="cta"><a href="/"><span aria-hidden="true">←</span> Back to home</a></p>
 </section>
