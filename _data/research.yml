@@ -106,17 +106,3 @@
     - Attacks succeeded up to 92.53% of the time.
   papers: [tripathi2024mobisecserv]
   code: https://github.com/shivangitripathi2712/hallucination_under_adversarial_attack
-
-- id: clinical-speech
-  title: Hallucinations in clinical speech
-  dates: 2025 – present
-  summary: >-
-    Ongoing work on errors made by AI systems that write clinical notes from
-    doctor–patient conversations.
-  problem: >-
-    AI systems that write clinical notes from doctor–patient conversations can
-    turn a listening mistake, such as a misheard drug name, into a false
-    statement in the note.
-  approach:
-    - Compare systems that first convert speech to text and then use a language model with models that listen to the audio directly.
-    - Trace where each error starts.

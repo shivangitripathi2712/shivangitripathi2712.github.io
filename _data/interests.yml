@@ -17,5 +17,5 @@
 - name: Robustness of language models to adversarial attacks
   link: adversarial
 
-- name: Reliable AI for health care and safety-critical applications
-  link: clinical-speech
+- name: Reliable AI for safety-critical applications
+  link: disaster

@@ -7,7 +7,7 @@ permalink: /research/
   <p class="label">Research</p>
   <h1 class="page-title">Research projects</h1>
   <p class="lead">
-    When a generative AI model produces an answer, a caption, or a clinical note, can we trust it,
+    When a generative AI model produces an answer, a caption, or a summary, can we trust it,
     and if not, can we fix it? I work on this question in the projects below.
   </p>
   <ol class="toc">
@@ -23,8 +23,11 @@ permalink: /research/
     <h2>{{ r.title }}</h2>
     <p class="mono small muted">{{ r.dates }}</p>
     {%- if r.summary %}<p class="proj-summary">{{ r.summary }}</p>{% endif %}
-    {%- assign fig_paper = site.data.publications | where: "key", r.papers[0] | first %}
-    {%- if fig_paper.image %}
+    {%- assign fig_paper = false %}
+    {%- if r.papers.size > 0 %}
+      {%- for pp in site.data.publications %}{% if pp.key == r.papers[0] %}{% assign fig_paper = pp %}{% endif %}{% endfor %}
+    {%- endif %}
+    {%- if fig_paper and fig_paper.image %}
     <figure class="proj-fig">
       <a class="zoom" href="{{ fig_paper.image }}"><img src="{{ fig_paper.image }}" alt="Method overview of {{ r.title }}" loading="lazy" /></a>
       <figcaption>Method overview{% if r.papers.size > 1 %} ({{ fig_paper.badge }}){% endif %}. Click to enlarge.</figcaption>
